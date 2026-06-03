@@ -10,13 +10,13 @@ const NAV_LINKS = [
 const STEPS = [
   {
     Icon: Activity,
-    title: "Continuous Monitoring",
+    title: "Continuous monitoring",
     description:
       "Clinically validated wearables passively collect heart rate, HRV, respiratory rate, and SpO2 around the clock. No patient effort required.",
   },
   {
     Icon: ClipboardList,
-    title: "Adaptive Questionnaires",
+    title: "Adaptive questionnaires",
     description:
       "Phase-specific symptom surveys based on validated instruments (EORTC QLQ-C30, ESAS-r, BPI) adapt dynamically to each patient's journey.",
   },
@@ -28,7 +28,7 @@ const STEPS = [
   },
   {
     Icon: LayoutDashboard,
-    title: "Doctor Dashboard",
+    title: "Doctor dashboard",
     description:
       "Doctors get a real-time overview of all patients, filtered by phase, risk level, and alarm flags, so the most urgent cases are never missed.",
   },
@@ -61,27 +61,32 @@ const RECOGNITION = [
 const TEAM = [
   {
     name: "Fernando Guirao",
-    role: "Computer Science",
+    medyournalRole: "Tech Lead",
+    degree: "BSc Computer Science",
     initials: "FG",
   },
   {
     name: "Ana Zuluaga",
-    role: "Biomedical Engineering",
+    medyournalRole: "Clinical Research",
+    degree: "BSc Biomedicine",
     initials: "AZ",
   },
   {
     name: "Luis Sanz",
-    role: "Biomedical Engineering",
+    medyournalRole: "Clinical Research",
+    degree: "BSc Biomedicine",
     initials: "LS",
   },
   {
     name: "Tomás Tomeo",
-    role: "Biomedical Engineering",
+    medyournalRole: "Business & Strategy",
+    degree: "BSc Biomedicine",
     initials: "TT",
   },
   {
     name: "Cintia Valentí",
-    role: "Biomedical Engineering",
+    medyournalRole: "Business & Strategy",
+    degree: "BSc Biomedicine",
     initials: "CV",
   },
 ];
@@ -202,17 +207,18 @@ export default function Home() {
         <section id="team" className="max-w-5xl mx-auto px-6 py-20">
           <h2 className="text-2xl font-bold text-slate-900 mb-2">Team</h2>
           <p className="text-slate-500 mb-12 max-w-xl">
-            A cross-disciplinary team combining computer science and biomedical engineering.
+            A cross-disciplinary team focused on improving the oncological patient journey.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div className="flex flex-wrap justify-center gap-16">
             {TEAM.map((member) => (
               <div key={member.name} className="flex flex-col items-center text-center gap-3">
                 <div className="w-20 h-20 rounded-full bg-teal-50 border-2 border-teal-100 flex items-center justify-center text-teal-700 font-bold text-lg">
                   {member.initials}
                 </div>
-                <div>
+                <div className="flex flex-col gap-1">
                   <p className="font-semibold text-slate-900 text-sm">{member.name}</p>
-                  <p className="text-slate-400 text-xs">{member.role}</p>
+                  <p className="text-teal-600 text-xs font-medium">{member.medyournalRole}</p>
+                  <p className="text-slate-400 text-xs">{member.degree}</p>
                 </div>
               </div>
             ))}
