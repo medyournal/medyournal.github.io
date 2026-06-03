@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Activity, ClipboardList, BarChart2, LayoutDashboard } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "#solution", label: "Solution" },
@@ -8,28 +9,28 @@ const NAV_LINKS = [
 
 const STEPS = [
   {
-    icon: "⌚",
+    Icon: Activity,
     title: "Continuous Monitoring",
     description:
-      "Apple Watch passively collects heart rate, HRV, respiratory rate, and SpO2 around the clock — no patient effort required.",
+      "Clinically validated wearables passively collect heart rate, HRV, respiratory rate, and SpO2 around the clock. No patient effort required.",
   },
   {
-    icon: "📋",
+    Icon: ClipboardList,
     title: "Adaptive Questionnaires",
     description:
       "Phase-specific symptom surveys based on validated instruments (EORTC QLQ-C30, ESAS-r, BPI) adapt dynamically to each patient's journey.",
   },
   {
-    icon: "📊",
+    Icon: BarChart2,
     title: "Automated KPIs",
     description:
       "Symptom burden, respiratory severity, anxiety levels, and a priority index are calculated automatically after each response.",
   },
   {
-    icon: "🩺",
+    Icon: LayoutDashboard,
     title: "Doctor Dashboard",
     description:
-      "Doctors get a real-time overview of all patients — filtered by phase, risk level, and alarm flags — so the most urgent cases are never missed.",
+      "Doctors get a real-time overview of all patients, filtered by phase, risk level, and alarm flags, so the most urgent cases are never missed.",
   },
 ];
 
@@ -39,21 +40,21 @@ const RECOGNITION = [
     category: "Best solution — Improving Primary Care Quality",
     description:
       "Selected as the winning team in the primary care track for our approach to proactive oncological monitoring.",
-    link: null,
+    link: "https://www.boehringer-ingelheim.com/es/boehringer-ingelheim-premia-con-7500eu-las-mejores-soluciones-digitales-en-salud",
   },
   {
     title: "Startup Pioneer Program — UIC",
     category: "Selected startup",
     description:
       "Chosen by the Universitat Internacional de Catalunya's entrepreneurship programme to represent Medyournal at South Summit Madrid 2026.",
-    link: null,
+    link: "https://www.uic.es/ca/noticia/uic-barcelona-celebra-la-final-de-la-cinquena-edicio-de-lstartup-pioneer-programme-amb",
   },
   {
     title: "Santander X Entrepreneurship Grant",
     category: "Grant recipient",
     description:
-      "Awarded a €2,000 grant by Santander X to accelerate the development of the Medyournal platform.",
-    link: null,
+      "Awarded a grant by Santander X to accelerate the development of the Medyournal platform.",
+    link: "#", // TODO: replace with actual link
   },
 ];
 
@@ -77,6 +78,11 @@ const TEAM = [
     name: "Tomás Tomeo",
     role: "Biomedical Engineering",
     initials: "TT",
+  },
+  {
+    name: "Cintia Valentí",
+    role: "Biomedical Engineering",
+    initials: "CV",
   },
 ];
 
@@ -135,7 +141,7 @@ export default function Home() {
         <section id="solution" className="max-w-5xl mx-auto px-6 py-20">
           <h2 className="text-2xl font-bold text-slate-900 mb-2">How it works</h2>
           <p className="text-slate-500 mb-12 max-w-xl">
-            A closed loop from wrist to clinic — passive data collection, intelligent analysis, and
+            A closed loop from wrist to clinic: passive data collection, intelligent analysis, and
             actionable insights for the doctor.
           </p>
           <div className="grid sm:grid-cols-2 gap-6">
@@ -144,7 +150,9 @@ export default function Home() {
                 key={step.title}
                 className="bg-slate-50 rounded-2xl p-6 border border-slate-100"
               >
-                <span className="text-3xl mb-4 block">{step.icon}</span>
+                <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center mb-4">
+                  <step.Icon className="w-5 h-5 text-teal-600" />
+                </div>
                 <h3 className="font-semibold text-slate-900 mb-2">{step.title}</h3>
                 <p className="text-slate-500 text-sm leading-relaxed">{step.description}</p>
               </div>
@@ -174,6 +182,14 @@ export default function Home() {
                 <p className="text-slate-500 text-sm leading-relaxed flex-1">
                   {award.description}
                 </p>
+                <a
+                  href={award.link ?? "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-teal-600 hover:text-teal-700 transition-colors"
+                >
+                  See more →
+                </a>
               </div>
             ))}
           </div>
