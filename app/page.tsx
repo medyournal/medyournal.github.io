@@ -4,7 +4,6 @@ const NAV_LINKS = [
   { href: "#solution", label: "Solution" },
   { href: "#recognition", label: "Recognition" },
   { href: "#team", label: "Team" },
-  { href: "#contact", label: "Contact" },
 ];
 
 const STEPS = [
@@ -28,7 +27,7 @@ const STEPS = [
   },
   {
     icon: "🩺",
-    title: "Physician Dashboard",
+    title: "Doctor Dashboard",
     description:
       "Doctors get a real-time overview of all patients — filtered by phase, risk level, and alarm flags — so the most urgent cases are never missed.",
   },
@@ -114,12 +113,12 @@ export default function Home() {
             Oncology · Primary Care · Digital Health
           </span>
           <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 leading-tight mb-6">
-            Smarter follow-up for<br />oncological patients
+            A better follow-up for<br />oncological patients
           </h1>
           <p className="max-w-2xl mx-auto text-lg text-slate-500 leading-relaxed mb-10">
-            Medyournal bridges the gap between appointments. It continuously collects biometric data
-            from Apple Watch, runs adaptive symptom questionnaires, and delivers automated clinical
-            KPIs — so doctors can prioritise care before crises occur.
+            Medyournal bridges the gap between appointments. It continuously collects biometric data,
+            runs adaptive symptom questionnaires, and delivers automated clinical KPIs
+            so doctors can prioritise care before crises occur.
           </p>
           <a
             href="#contact"
